@@ -1,23 +1,22 @@
 #include <iostream>
 using namespace std;
 
-void binaryTodecimal(int binaryNum)
+void decTObin(int decNum)
 {
-  int n = binaryNum;
-  int decimalNumber = 0;
+  int n = decNum;
   int power = 1;
+  int binNum = 0;
 
-  while(n > 0)
+  while (n > 0)
   {
-    int lastdigit = n % 10;
-    decimalNumber = decimalNumber + (lastdigit *  power);
-    power = power * 2;
-    n = n / 10;
+    int rem = n % 2;
+    binNum = binNum + (rem * power);
+    n = n / 2;
+    power = power * 10;
   }
-  cout<<decimalNumber<<endl;
+  cout<< binNum <<endl;
 }
 int main()
 {
-  binaryTodecimal(101);
-  return 0;
+ decTObin(1011);
 }
